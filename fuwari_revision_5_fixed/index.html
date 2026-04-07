@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ふわり｜言葉にならない想いを、ふわりと届ける。</title>
+<meta content="元作業療法士の視点と、想いを汲み取るヒアリング力を活かして、言葉にならない価値をやさしく伝わるデザインへ整えるフリーランスWebデザイナー『ふわり』のポートフォリオサイト。" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Noto+Serif+JP:wght@400;500;600;700&amp;family=Zen+Old+Mincho:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #fbf8f3;
+      --bg-soft: #fffdf9;
+      --surface: rgba(255, 252, 248, 0.88);
+      --surface-strong: #fffefb;
+      --line: rgba(210, 184, 152, 0.32);
+      --line-soft: rgba(217, 196, 170, 0.18);
+      --blush: #ead4d2;
+      --blush-deep: #cfa6a5;
+      --gold: #d7bc8e;
+      --gold-deep: #b69362;
+      --sage: #c5ccbb;
+      --ink: #5f544d;
+      --ink-soft: #85776f;
+      --shadow: 0 24px 60px rgba(176, 148, 120, 0.12);
+      --shadow-soft: 0 14px 34px rgba(176, 148, 120, 0.08);
+      --radius: 30px;
+      --radius-sm: 20px;
+      --max: 1160px;
+      --header-height: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif JP", serif;
+      line-height: 1.95;
+      letter-spacing: 0.04em;
+      background:
+        radial-gradient(circle at top left, rgba(234, 212, 210, 0.42), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(197, 204, 187, 0.28), transparent 20%),
+        radial-gradient(circle at bottom right, rgba(215, 188, 142, 0.18), transparent 24%),
+        linear-gradient(180deg, #fffefc 0%, #fbf8f3 42%, #f8f1e9 100%);
+      min-width: 320px;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.45;
+    }
+
+    body::before {
+      top: 0;
+      left: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 72%);
+      filter: blur(6px);
+    }
+
+    body::after {
+      right: -60px;
+      bottom: 40px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(234, 212, 210, 0.26) 0%, rgba(234, 212, 210, 0) 72%);
+      filter: blur(12px);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 92px 0;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: min(92vw, 980px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(215, 188, 142, 0.45), transparent);
+      opacity: 0.75;
+    }
+
+    .section-title-wrap {
+      max-width: 760px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-deep);
+      font-family: "Marcellus", "Zen Old Mincho", serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182, 147, 98, 0.75), transparent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Zen Old Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.6;
+      font-weight: 500;
+      color: #63564d;
+    }
+
+    .section-desc {
+      margin: 16px auto 0;
+      max-width: 48em;
+      color: var(--ink-soft);
+      font-size: 0.97rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 252, 248, 0.74);
+      border-bottom: 1px solid rgba(215, 188, 142, 0.12);
+    }
+
+    .header-inner {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 118px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+      border: 0;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: #78685f;
+    }
+
+    .nav a {
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, rgba(182, 147, 98, 0.84), rgba(207, 166, 165, 0.84));
+      transition: transform 0.28s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, color 0.28s ease;
+      font-size: 0.93rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #d8b18c 0%, #cc9d9f 52%, #d9c3a4 100%);
+      box-shadow: 0 14px 28px rgba(204, 157, 159, 0.24);
+    }
+
+    .btn-secondary {
+      color: #7a6557;
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(215, 188, 142, 0.34);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero {
+      position: relative;
+      padding: 62px 0 84px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px 14px auto;
+      height: calc(100% - 28px);
+      border-radius: 36px;
+      background:
+        linear-gradient(140deg, rgba(255,255,255,0.72), rgba(255,255,255,0.32)),
+        radial-gradient(circle at top right, rgba(197, 204, 187, 0.22), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(234, 212, 210, 0.24), transparent 28%);
+      border: 1px solid rgba(215, 188, 142, 0.18);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(215, 188, 142, 0.24);
+      color: var(--gold-deep);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+    }
+
+    .eyebrow::before {
+      content: "✦";
+      font-size: 0.8rem;
+      color: var(--blush-deep);
+    }
+
+    .hero-title {
+      margin: 20px 0 0;
+      font-family: "Zen Old Mincho", "Noto Serif JP", serif;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      line-height: 1.28;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      color: #61534a;
+    }
+
+    .hero-title-line {
+      display: block;
+    }
+
+    .hero-title .accent {
+      position: relative;
+      display: inline-block;
+      color: var(--gold-deep);
+      padding: 0 0.16em;
+      z-index: 0;
+    }
+
+    .hero-title .accent::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0.12em;
+      transform: translateX(-50%);
+      width: 118%;
+      height: 0.42em;
+      border-radius: 999px;
+      background: rgba(233, 199, 169, 0.6);
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    .hero-copy {
+      margin: 24px 0 0;
+      max-width: 34em;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-note {
+      margin: 22px 0 0;
+      color: #8a7769;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 18px;
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,252,248,0.68)),
+        radial-gradient(circle at top left, rgba(234, 212, 210, 0.20), transparent 30%);
+      border: 1px solid rgba(215, 188, 142, 0.24);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 26px;
+      border: 1px solid rgba(215, 188, 142, 0.18);
+      pointer-events: none;
+    }
+
+    .hero-main-image {
+      width: 100%;
+      aspect-ratio: 1 / 0.9;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 24px;
+      background: #fff;
+    }
+
+    .signature {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      color: var(--gold-deep);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .signature::before,
+    .signature::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182,147,98,0.72), transparent);
+    }
+
+    .panel,
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(215, 188, 142, 0.22);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(8px);
+    }
+
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .problem-card,
+    .strength-card,
+    .reason-card,
+    .contact-card {
+      padding: 24px 22px;
+    }
+
+    .problem-num,
+    .strength-num,
+    .reason-num {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(234,212,210,0.5));
+      border: 1px solid rgba(215, 188, 142, 0.24);
+      color: var(--gold-deep);
+      font-size: 0.82rem;
+      font-family: "Marcellus", serif;
+    }
+
+    .problem-title,
+    .strength-title,
+    .reason-title,
+    .contact-card-title,
+    .work-title,
+    .meta-title {
+      margin: 0 0 10px;
+      font-family: "Zen Old Mincho", serif;
+      color: #64564e;
+      line-height: 1.65;
+    }
+
+    .problem-text,
+    .strength-text,
+    .reason-text,
+    .contact-card-text,
+    .meta-text,
+    .about-text,
+    .profile-text,
+    .contact-copy {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .about-wrap {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .about-image-box {
+      position: relative;
+      padding: 14px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(215, 188, 142, 0.2);
+      box-shadow: var(--shadow);
+    }
+
+    .about-image-box::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 26px;
+      border: 1px solid rgba(215, 188, 142, 0.18);
+      pointer-events: none;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 1 / 1.12;
+      border-radius: 22px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .about-copy {
+      margin: 0 0 18px;
+      font-family: "Zen Old Mincho", serif;
+      font-size: 1.22rem;
+      line-height: 1.95;
+      color: #64564e;
+    }
+
+    .about-text + .about-text {
+      margin-top: 12px;
+    }
+
+    .profile-note {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(215, 188, 142, 0.24);
+      color: var(--gold-deep);
+      font-size: 0.84rem;
+    }
+
+    .strength-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .strength-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .strength-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(207,166,165,0.75), rgba(215,188,142,0.8), rgba(197,204,187,0.75));
+    }
+
+    .works-list {
+      display: grid;
+      gap: 26px;
+    }
+
+    .work-card {
+      display: grid;
+      gap: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,250,245,0.82));
+    }
+
+    .work-media {
+      position: relative;
+      display: grid;
+      gap: 12px;
+    }
+
+    .work-image {
+      width: 100%;
+      border-radius: 22px;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+      border: 1px solid rgba(215, 188, 142, 0.16);
+      background: #f8f2ea;
+      box-shadow: 0 12px 24px rgba(175, 148, 121, 0.08);
+    }
+
+    .work-chip {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(215, 188, 142, 0.22);
+      color: #7e675c;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(215, 188, 142, 0.26);
+      color: #836e63;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+
+    .work-summary {
+      margin: 0 0 18px;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    .work-meta {
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(215, 188, 142, 0.18);
+    }
+
+    .meta-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-deep);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-title {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .meta-list-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(251, 248, 243, 0.84);
+      border: 1px solid rgba(215, 188, 142, 0.16);
+    }
+
+    .meta-small {
+      margin-top: 6px;
+      font-size: 0.83rem;
+      color: #947f72;
+    }
+
+    .reason-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .reason-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reason-card::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(215, 188, 142, 0.12);
+      opacity: 0.55;
+    }
+
+    .contact-layout {
+      display: grid;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form-wrap {
+      padding: 28px 22px;
+    }
+
+    .contact-info-title {
+      margin: 0 0 14px;
+      font-family: "Zen Old Mincho", serif;
+      font-size: 1.16rem;
+      line-height: 1.8;
+      color: #65574f;
+    }
+
+    .contact-copy + .contact-copy {
+      margin-top: 12px;
+    }
+
+    .contact-points,
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-point,
+    .contact-list li {
+      list-style: none;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(215, 188, 142, 0.18);
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .contact-point strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #695a51;
+      font-size: 0.9rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-label {
+      color: #65574f;
+      font-size: 0.9rem;
+    }
+
+    .required,
+    .optional {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      min-height: 22px;
+      margin-left: 8px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      vertical-align: middle;
+    }
+
+    .required {
+      background: #f6ece9;
+      color: #b97874;
+    }
+
+    .optional {
+      background: #f6f2ed;
+      color: #908176;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      border: 1px solid rgba(215, 188, 142, 0.26);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.92);
+      padding: 15px 16px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      appearance: none;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 170px;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: #b3a399;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(207, 166, 165, 0.9);
+      box-shadow: 0 0 0 4px rgba(234, 212, 210, 0.34);
+      background: #fff;
+    }
+
+    .form-help {
+      margin: -2px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(215, 188, 142, 0.18);
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: #c79ea0;
+      flex-shrink: 0;
+    }
+
+    .checkbox-field label {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      cursor: pointer;
+    }
+
+    .submit-row {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .submit-note {
+      margin: 0;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+    }
+
+    .form-status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      line-height: 1.8;
+    }
+
+    .form-status.is-success {
+      display: block;
+      background: #f7faf6;
+      border-color: rgba(169, 181, 158, 0.38);
+      color: #67745c;
+    }
+
+    .footer {
+      position: relative;
+      padding: 42px 0 28px;
+      background: rgba(246, 228, 233, 0.9);
+      border-top: 1px solid rgba(207, 166, 165, 0.24);
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #9a8b80;
+    }
+
+    .soft-divider {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182,147,98,0.8), transparent);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 112px 0;
+      }
+
+      .hero {
+        padding: 76px 0 108px;
+      }
+
+      .hero-grid,
+      .about-wrap,
+      .contact-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .hero-grid {
+        gap: 48px;
+      }
+
+      .about-wrap {
+        gap: 34px;
+      }
+
+      .grid-3,
+      .strength-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-2,
+      .reason-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .work-card {
+        grid-template-columns: 0.98fr 1.02fr;
+        align-items: start;
+        padding: 22px;
+      }
+
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 6.5vw, 5.15rem);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav {
+        display: flex;
+      }
+
+      .section-title-wrap {
+        margin-bottom: 48px;
+      }
+
+      .contact-info,
+      .contact-form-wrap {
+        padding: 32px 28px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-title {
+        letter-spacing: 0.06em;
+      }
+
+      .hero-title-line {
+        display: block;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+    }
+
+    .site-header {
+      background: rgba(246, 228, 233, 0.9);
+      border-bottom: 1px solid rgba(207, 166, 165, 0.24);
+      box-shadow: 0 8px 24px rgba(207, 166, 165, 0.08);
+    }
+
+    .hero-title-line:first-child {
+      white-space: nowrap;
+    }
+
+    .hero-title {
+      max-width: 10.5em;
+    }
+
+    .hero-title .accent {
+      margin: 0 0.06em;
+    }
+
+    .work-card {
+      overflow: hidden;
+    }
+
+    .panel-inner {
+      padding: 22px 22px 4px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(215, 188, 142, 0.16);
+    }
+
+    .work-main {
+      align-self: start;
+    }
+
+    .work-lower {
+      display: grid;
+      gap: 14px;
+    }
+
+    .work-lower .work-meta,
+    .work-lower .meta-list {
+      margin: 0;
+    }
+
+    .form-status.is-error {
+      display: block;
+      background: #fff7f7;
+      border-color: rgba(207, 166, 165, 0.42);
+      color: #9b5d62;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .work-card {
+        grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+        grid-template-areas:
+          "media main"
+          "media lower";
+        gap: 26px;
+        align-items: start;
+      }
+
+      .work-media {
+        grid-area: media;
+        align-self: start;
+      }
+
+      .work-main {
+        grid-area: main;
+      }
+
+      .work-lower {
+        grid-area: lower;
+        align-content: start;
+      }
+
+      .work-image {
+        height: auto;
+        aspect-ratio: auto;
+        object-fit: contain;
+        object-position: top center;
+        background: #fff;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-title {
+        font-size: clamp(2.1rem, 10vw, 2.8rem);
+      }
+
+      .hero-title-line:first-child {
+        white-space: nowrap;
+      }
+
+      .work-card {
+        gap: 16px;
+      }
+
+      .panel-inner {
+        padding: 18px 18px 2px;
+      }
+    }
+
+  
+    /* Final adjustments */
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5.6vw, 4.2rem);
+      line-height: 1.24;
+      max-width: 9.8em;
+    }
+
+    .hero-title-line:first-child {
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      gap: 30px;
+    }
+
+    .hero-card {
+      padding: 14px;
+    }
+
+    .hero-main-image {
+      aspect-ratio: 1 / 0.82;
+      object-position: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 36px;
+      }
+
+      .hero-content {
+        max-width: 500px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 4.5vw, 4rem);
+        max-width: 9.6em;
+      }
+
+      .hero-card {
+        padding: 12px;
+      }
+
+      .hero-main-image {
+        aspect-ratio: 1 / 0.78;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-title {
+        font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+        max-width: 9.6em;
+      }
+
+      .hero-main-image {
+        aspect-ratio: 1 / 0.88;
+      }
+    }
+
+  
+    /* Request-based refinements */
+    .footer {
+      background: rgba(246, 228, 233, 0.9);
+      border-top: 1px solid rgba(207, 166, 165, 0.24);
+      box-shadow: 0 -8px 24px rgba(207, 166, 165, 0.05);
+    }
+
+    #works .section-title-wrap .section-desc:empty {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .lp-work-card {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "media media"
+          "main lower";
+        gap: 24px;
+      }
+
+      .lp-work-card .work-media {
+        grid-area: media;
+      }
+
+      .lp-work-card .work-main {
+        grid-area: main;
+      }
+
+      .lp-work-card .work-lower {
+        grid-area: lower;
+      }
+
+      .lp-work-card .work-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        object-fit: contain;
+        object-position: top center;
+        background: #fff;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .lp-work-card {
+        grid-template-areas:
+          "media"
+          "main"
+          "lower";
+      }
+    }
+
+  
+/* LP layout fix */
+.lp-work-card {
+  display: block;
+}
+
+.lp-work-card .work-media {
+  margin-bottom: 20px;
+}
+
+.lp-work-card .work-main,
+.lp-work-card .work-lower {
+  width: 100%;
+}
+
+
+    /* Final LP layout adjustments */
+    .lp-work-card {
+      display: grid;
+      gap: 20px;
+    }
+
+    .lp-work-card .work-media {
+      display: block;
+    }
+
+    .lp-work-card .work-image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      object-position: top center;
+      background: #fff;
+    }
+
+    .lp-work-card .lp-work-info {
+      display: grid;
+      gap: 20px;
+    }
+
+    .lp-work-card .work-main .work-meta {
+      margin-top: 18px;
+    }
+
+    .lp-work-card .work-lower .meta-list {
+      margin-top: 0;
+    }
+
+    @media (min-width: 768px) {
+      .lp-work-card .lp-work-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+    }
+
+  
+    /* LP card overlap fix */
+    .lp-work-card {
+      display: block !important;
+    }
+
+    .lp-work-card .work-media {
+      margin-bottom: 20px;
+    }
+
+    .lp-work-card .lp-work-info {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .lp-work-card .work-main,
+    .lp-work-card .work-lower {
+      grid-area: auto !important;
+      width: 100%;
+      min-width: 0;
+      align-self: auto;
+    }
+
+    .lp-work-card .work-main .work-meta,
+    .lp-work-card .work-lower .meta-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 0;
+    }
+
+    @media (min-width: 768px) {
+      .lp-work-card .lp-work-info {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .lp-work-card .work-main {
+        grid-column: 1;
+      }
+
+      .lp-work-card .work-lower {
+        grid-column: 2;
+      }
+    }
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a aria-label="ふわり トップへ戻る" class="brand" href="#top">
+<img alt="ふわり ロゴ" class="brand-logo" src="logo-fuwari.png"/>
+
+</a>
+<nav aria-label="グローバルナビゲーション" class="nav">
+<a href="#about">About</a>
+<a href="#strength">Strength</a>
+<a href="#works">Works</a>
+<a href="#reason">Reason</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="btn btn-secondary" href="#contact">ご相談はこちら</a>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-content reveal">
+<span class="eyebrow">Portfolio / Web Designer</span>
+<h1 class="hero-title"><span class="hero-title-line">想いが<span class="accent">ふわり</span>と</span>
+<span class="hero-title-line">届くデザイン。</span></h1>
+<p class="hero-copy">
+            美容系・女性向けブランドの世界観を大切にしながら、
+            言葉にならない想いや価値を、やさしく伝わるかたちへ整える。
+            そんなデザインを、ヒアリングから丁寧にご一緒します。
+          </p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#works">Worksを見る</a>
+<a class="btn btn-secondary" href="#contact">ご相談・お問い合わせ</a>
+</div>
+<p class="hero-note">元作業療法士 × 想いを汲み取るヒアリング × 伝わる設計</p>
+
+</div>
+<div class="hero-visual reveal">
+<div class="hero-card">
+<img alt="ふわりのやわらかな世界観を表現したプロフィールイラスト" class="hero-main-image" src="hero-fv.jpg"/>
+
+</div>
+
+</div>
+</div>
+</section>
+<section class="section reveal-section" id="about">
+<div class="container">
+<div class="section-title-wrap reveal">
+<span class="section-label">About</span>
+<h2 class="section-title">言葉にならない想いを、<br/>やさしく届くデザインへ。</h2>
+<p class="section-desc">
+            作業療法士として相手に寄り添ってきた経験を活かし、<br/>
+            表面に出ていない想いまで丁寧に汲み取りながら、伝わる形へ整えています。
+          </p>
+</div>
+<div class="about-wrap">
+<div class="about-image-box reveal">
+<img alt="美容系デザイン実績のコラージュイメージ" class="about-image" src="about-profile.png"/>
+</div>
+<div class="reveal">
+<p class="about-copy">
+              私はこれまで作業療法士として、患者さまの気持ちに寄り添い、
+              「どうすれば最適な支援ができるのか」を考え続けてきました。
+            </p>
+<p class="about-text">
+              その経験を活かし、現在はデザインを通して、
+              言葉にならない想いや価値を優しく届けるお手伝いをしています。
+            </p>
+<p class="about-text">
+              見た目のやわらかさだけでなく、
+              誰に何をどう届けるかまで整理しながら、世界観と成果の両方につながる設計を大切にしています。
+            </p>
+<div class="profile-note">美容系 / 女性向けブランド / LP・バナー制作</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section reveal-section" id="strength">
+<div class="container">
+<div class="section-title-wrap reveal">
+<span class="section-label">Strength</span>
+<h2 class="section-title">やわらかさの中に、<br/>伝わる理由をつくる3つの強み。</h2>
+<p class="section-desc">ヒアリング・構成・改善の視点まで含めて、<br/>ただ雰囲気が良いだけでは終わらないデザインをご提案します。</p>
+</div>
+<div class="strength-grid">
+<article class="card strength-card reveal">
+<div class="strength-num">01</div>
+<h3 class="strength-title">想いを汲み取る力</h3>
+<p class="strength-text">
+              ヒアリングを大切にし、言語化されていない意図や、
+              まだ輪郭のないイメージまで丁寧にすくい取ります。
+            </p>
+</article>
+<article class="card strength-card reveal">
+<div class="strength-num">02</div>
+<h3 class="strength-title">伝わる設計</h3>
+<p class="strength-text">
+              見た目だけではなく、ターゲットに届く構成・動線を整え、
+              「伝わる」と「選ばれる」を両立するデザインへ導きます。
+            </p>
+</article>
+<article class="card strength-card reveal">
+<div class="strength-num">03</div>
+<h3 class="strength-title">継続的な改善</h3>
+<p class="strength-text">
+              EC・SNS経験も活かしながら、公開して終わりではなく、
+              成果につながる改善の視点まで意識して制作します。
+            </p>
+</article>
+</div>
+</div>
+</section>
+<section class="section reveal-section" id="works">
+<div class="container">
+<div class="section-title-wrap reveal">
+<span class="section-label">Works</span>
+<h2 class="section-title">やわらかな世界観と、<br/>伝わる設計を両立した制作実績。</h2>
+
+</div>
+<div class="works-list">
+<article class="card work-card reveal">
+<div class="work-media">
+<img alt="冬限定ルームウェア販促バナー" class="work-image" src="work-01.jpg"/>
+<div class="work-chip">Banner / Apparel</div>
+</div>
+<div class="work-main panel-inner"><div class="tags">
+<span class="tag">バナー制作</span>
+<span class="tag">EC</span>
+<span class="tag">アパレル</span>
+<span class="tag">Adobe Photoshop</span>
+</div><h3 class="work-title">冬限定ルームウェア販促バナー</h3><p class="work-summary">
+                冬限定ルームウェアのコレクション訴求を目的に、
+                商品のやわらかさと温もりがひと目で伝わるよう設計したバナーです。
+                淡いピンクを基調に、やさしく包み込まれるような世界観でまとめました。
+              </p></div><div class="work-lower"><div class="work-meta">
+<div class="meta-box">
+<span class="meta-label">Target</span>
+<p class="meta-text">
+                    冬物ルームウェアに関心のある20〜30代女性。
+                    見た目の可愛らしさだけでなく、着心地や季節感も重視する層を想定しています。
+                  </p>
+</div>
+<div class="meta-box">
+<span class="meta-label">Design</span>
+<p class="meta-text">
+                    キャッチコピーを大きく配置し、商品の魅力である「肌ざわりの良さ」が直感的に伝わる構成に。
+                    限定カラー・商品名・価格・誘導文の整理によって、視線が自然に流れるレイアウトを意識しました。
+                  </p>
+</div>
+</div><div class="meta-list">
+<div class="meta-list-item">
+<h4 class="meta-title">制作意図</h4>
+<p class="meta-text">やわらかさと温もりが視覚的に伝わる、冬限定コレクションらしいビジュアルを目指しました。</p>
+</div>
+<div class="meta-list-item">
+<h4 class="meta-title">制作期間・使用ツール</h4>
+<p class="meta-text">制作期間：約1日</p>
+<p class="meta-small">使用ツール：Adobe Photoshop</p>
+</div>
+</div></div></article>
+<article class="card work-card reveal">
+<div class="work-media">
+<img alt="冬限定コスメリップ広告バナー" class="work-image" src="work-02.png"/>
+<div class="work-chip">Banner / Cosmetic</div>
+</div>
+<div class="work-main panel-inner"><div class="tags">
+<span class="tag">バナー制作</span>
+<span class="tag">広告</span>
+<span class="tag">コスメ</span>
+<span class="tag">冬限定</span>
+</div><h3 class="work-title">冬限定コスメリップ広告バナー</h3><p class="work-summary">
+                季節限定商品の特別感と、リップの発色の美しさを一目で伝えることを目的に制作した広告バナーです。
+                深いネイビーとゴールドを効かせ、可愛いだけではない上品さと高級感を演出しました。
+              </p></div><div class="work-lower"><div class="work-meta">
+<div class="meta-box">
+<span class="meta-label">Target</span>
+<p class="meta-text">
+                    20〜30代女性のうち、上品で落ち着いたメイクを好む層をターゲットに設定しました。
+                  </p>
+</div>
+<div class="meta-box">
+<span class="meta-label">Design</span>
+<p class="meta-text">
+                    縦組みコピーでブランド感を高めつつ、モデルと商品を大きく配置して自然に商品へ視線が流れる構成に。
+                    「数量限定」「今すぐ見る」といった訴求要素で行動につなげています。
+                  </p>
+</div>
+</div><div class="meta-list">
+<div class="meta-list-item">
+<h4 class="meta-title">工夫した点</h4>
+<p class="meta-text">ネイビー×ゴールドの配色で上質感を演出し、冬限定ならではの華やかさを印象づけました。</p>
+</div>
+<div class="meta-list-item">
+<h4 class="meta-title">制作期間・使用ツール</h4>
+<p class="meta-text">制作期間：3.5時間</p>
+<p class="meta-small">使用ツール：Adobe Photoshop</p>
+</div>
+</div></div></article>
+<article class="card work-card lp-work-card reveal">
+<div class="work-media">
+<img alt="美容施術LPデザイン LumiLift の実績イメージ" class="work-image" src="work-03.jpg"/>
+<div class="work-chip">LP / Beauty</div>
+</div>
+<div class="lp-work-info">
+  <div class="work-main panel-inner">
+    <div class="tags">
+      <span class="tag">LP制作</span>
+      <span class="tag">美容</span>
+      <span class="tag">Webデザイン</span>
+      <span class="tag">LumiLift</span>
+    </div>
+    <h3 class="work-title">美容施術LPデザイン（LumiLift）</h3>
+    <div class="work-meta">
+      <div class="meta-box">
+        <span class="meta-label">Target</span>
+        <p class="meta-text">
+          20〜40代女性のうち、肌のたるみやフェイスラインの変化が気になる層。
+          来院やカウンセリング予約につながる導線設計を重視しました。
+        </p>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Design</span>
+        <p class="meta-text">
+          ピンクやベージュを基調に安心感とやわらかさを演出。
+          ファーストビューでベネフィットを提示し、施術の流れ・効果・お客様の声・Q&amp;Aを順序立てて配置しました。
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="work-lower">
+    <div class="meta-list">
+      <div class="meta-list-item">
+        <h4 class="meta-title">工夫した点</h4>
+        <p class="meta-text">医師監修情報や症例を入れて信頼性を補強し、複数箇所にCTAを設置して予約導線を明確にしました。</p>
+      </div>
+      <div class="meta-list-item">
+        <h4 class="meta-title">制作期間・使用ツール</h4>
+        <p class="meta-text">制作期間：約1ヶ月</p>
+        <p class="meta-small">使用ツール：Adobe Photoshop</p>
+      </div>
+    </div>
+  </div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="section reveal-section" id="reason">
+<div class="container">
+<div class="section-title-wrap reveal">
+<span class="section-label">Reason</span>
+<h2 class="section-title">選ばれる理由</h2>
+<p class="section-desc">
+            作業療法士としての寄り添う視点と、Webデザイナーとしての構成力を掛け合わせ、<br/>
+            やさしさだけで終わらない「伝わる設計」をご提案します。
+          </p>
+</div>
+<div class="reason-grid">
+<article class="card reason-card reveal">
+<div class="reason-num">01</div>
+<h3 class="reason-title">相手の気持ちに寄り添えるヒアリング</h3>
+<p class="reason-text">
+              話しながら整理したい方でも大丈夫。
+              ぼんやりしたイメージを一緒に言語化し、世界観の軸を見つけていきます。
+            </p>
+</article>
+<article class="card reason-card reveal">
+<div class="reason-num">02</div>
+<h3 class="reason-title">美容・女性向けに合うやわらかな表現</h3>
+<p class="reason-text">
+              余白、色、写真の見せ方、文字組みまで細かく整え、
+              甘すぎず上品なトーンでブランドの雰囲気を丁寧に表現します。
+            </p>
+</article>
+<article class="card reason-card reveal">
+<div class="reason-num">03</div>
+<h3 class="reason-title">見た目だけでなく導線まで設計</h3>
+<p class="reason-text">
+              読み進めやすさ、情報の優先順位、CTAの位置まで考え、
+              相談・予約・購入へつながる流れをつくります。
+            </p>
+</article>
+<article class="card reason-card reveal">
+<div class="reason-num">04</div>
+<h3 class="reason-title">初めてのご依頼でも安心できる進行</h3>
+<p class="reason-text">
+              不安なくやり取りできるよう、丁寧なコミュニケーションと分かりやすい進行を大切にしています。
+            </p>
+</article>
+</div>
+</div>
+</section>
+<section class="section reveal-section" id="contact">
+<div class="container">
+<div class="section-title-wrap reveal">
+<span class="section-label">Contact</span>
+<h2 class="section-title">想いを整理するところから、<br/>お気軽にご相談ください。</h2>
+<p class="section-desc">
+            まだイメージが固まっていなくても大丈夫です。<br/>
+            まずはお話を伺いながら、必要な見せ方や方向性を一緒に整えていきます。
+          </p>
+</div>
+<div class="contact-layout">
+<div class="panel contact-info reveal">
+<h3 class="contact-info-title">やさしく、わかりやすく。<br/>はじめてのご依頼も安心してご相談ください。</h3>
+<p class="contact-copy">
+              バナー制作、LPデザイン、女性向けブランドの世界観整理など、
+              現在の発信やサービスに合わせてご提案いたします。
+            </p>
+<p class="contact-copy">
+              ご相談段階では、まとまっていない想いでも問題ありません。
+              ヒアリングを通して、必要な見せ方や言葉を丁寧に一緒に整えます。
+            </p>
+<div class="contact-points">
+<div class="contact-point">
+<strong>ご相談内容</strong>
+                LP / バナー / 世界観設計 / 女性向けデザイン全般
+              </div>
+<div class="contact-point">
+<strong>こんな方におすすめ</strong>
+                想いはあるけれど、どう見せれば伝わるか悩んでいる方
+              </div>
+<div class="contact-point">
+<strong>ご連絡方法</strong>
+                下記フォームにご記入のうえ、お気軽にお問い合わせください
+              </div>
+</div>
+</div>
+<div class="panel contact-form-wrap reveal">
+<form action="/" class="contact-form" data-netlify="true" id="contactForm" method="POST" name="contact" netlify-honeypot="bot-field" novalidate="">
+<input name="form-name" type="hidden" value="contact"/>
+<div class="sr-only"><label for="bot-field">このフィールドは入力しないでください</label><input autocomplete="off" id="bot-field" name="bot-field" tabindex="-1" type="text"/></div>
+<div class="form-grid two-col">
+<div class="form-field">
+<label class="form-label" for="name">お名前 <span class="required">必須</span></label>
+<input class="form-input" id="name" name="name" placeholder="例）山田 花子" required="" type="text"/>
+</div>
+<div class="form-field">
+<label class="form-label" for="email">メールアドレス <span class="required">必須</span></label>
+<input class="form-input" id="email" name="email" placeholder="example@email.com" required="" type="email"/>
+</div>
+</div>
+<div class="form-grid two-col">
+<div class="form-field">
+<label class="form-label" for="category">ご相談カテゴリ <span class="optional">任意</span></label>
+<select class="form-select" id="category" name="category">
+<option value="">選択してください</option>
+<option>LPデザイン</option>
+<option>バナー制作</option>
+<option>世界観整理・トーン設計</option>
+<option>その他</option>
+</select>
+</div>
+<div class="form-field">
+<label class="form-label" for="schedule">ご希望時期 <span class="optional">任意</span></label>
+<input class="form-input" id="schedule" name="schedule" placeholder="例）来月中に公開したい" type="text"/>
+</div>
+</div>
+<div class="form-field">
+<label class="form-label" for="message">ご相談内容 <span class="required">必須</span></label>
+<textarea class="form-textarea" id="message" name="message" placeholder="制作したいもの、現在のお悩み、イメージしている雰囲気などをご記入ください。" required=""></textarea>
+<p class="form-help">まだ内容がまとまっていなくても大丈夫です。箇条書きでも問題ありません。</p>
+</div>
+<div class="checkbox-field">
+<input id="agree" name="agree" required="" type="checkbox"/>
+<label for="agree">入力内容を確認し、送信内容に問題がないことを確認しました。</label>
+</div>
+<div class="submit-row">
+<button class="btn btn-primary" type="submit">内容を確認して送信する</button>
+<p class="submit-note">※ 送信するとNetlify Forms経由で実際に送信されます。</p>
+<div aria-live="polite" class="form-status" id="formStatus" role="status"></div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container footer-inner reveal">
+<img alt="ふわり ロゴ" class="brand-logo" src="logo-fuwari.png"/>
+<div class="soft-divider"></div>
+<nav aria-label="フッターナビゲーション" class="footer-nav">
+<a href="#about">About</a>
+<a href="#strength">Strength</a>
+<a href="#works">Works</a>
+<a href="#contact">Contact</a>
+</nav>
+<p class="footer-copy">© 2026 ふわり / Portfolio Site</p>
+</div>
+</footer>
+<script>
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    const encode = (data) =>
+      Object.keys(data)
+        .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key]))
+        .join("&");
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        formStatus.className = "form-status is-error";
+        formStatus.textContent = "未入力の必須項目があります。お名前・メールアドレス・ご相談内容・確認チェックをご確認ください。";
+        return;
+      }
+
+      const formData = new FormData(contactForm);
+      const payload = {};
+      formData.forEach((value, key) => {
+        payload[key] = value;
+      });
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encode(payload),
+        });
+
+        if (!response.ok) {
+          throw new Error("送信に失敗しました");
+        }
+
+        formStatus.className = "form-status is-success";
+        formStatus.textContent = "ありがとうございます。送信が完了しました。通常1〜3営業日以内を目安にご返信いたします。";
+        contactForm.reset();
+      } catch (error) {
+        formStatus.className = "form-status is-error";
+        formStatus.textContent = "送信エラーが発生しました。時間をおいて再度お試しください。";
+      }
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
